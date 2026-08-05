@@ -1,66 +1,44 @@
-## Foundry
+# Uniswap V3 Fork Test
 
-**Foundry is a blazing fast, portable and modular toolkit for Ethereum application development written in Rust.**
+Foundry-based fork tests for studying Uniswap V3 mechanics — minting concentrated liquidity positions against live mainnet state.
 
-Foundry consists of:
+## What this does
 
-- **Forge**: Ethereum testing framework (like Truffle, Hardhat and DappTools).
-- **Cast**: Swiss army knife for interacting with EVM smart contracts, sending transactions and getting chain data.
-- **Anvil**: Local Ethereum node, akin to Ganache, Hardhat Network.
-- **Chisel**: Fast, utilitarian, and verbose solidity REPL.
+- Forks Ethereum mainnet using Foundry's cheatcodes
+- Reads live pool state (`slot0`) from the USDC/WETH 0.05% pool
+- Mints a concentrated liquidity position via `NonfungiblePositionManager`
+- Verifies the position was created successfully
 
-## Documentation
+## Setup
 
-https://book.getfoundry.sh/
-
+1. Clone the repo
+2. Install [Foundry](https://book.getfoundry.sh/getting-started/installation)
+3. Create a `.env` file with your RPC URL:
+MAINNET_RPC_URL=https://your-rpc-provider-url
 ## Usage
 
-### Build
-
+### Test
 ```shell
-$ forge build
+forge test --match-contract V3MintTest -vvv
 ```
 
-### Test
-
+### Build
 ```shell
-$ forge test
+forge build
 ```
 
 ### Format
-
 ```shell
-$ forge fmt
+forge fmt
 ```
 
-### Gas Snapshots
+## Structure
 
-```shell
-$ forge snapshot
-```
+- `test/V3MintTest.t.sol` — main fork test, mints a USDC/WETH position
+- `foundry.toml` — Foundry config
 
-### Anvil
+## Notes
 
-```shell
-$ anvil
-```
-
-### Deploy
-
-```shell
-$ forge script script/Counter.s.sol:CounterScript --rpc-url <your_rpc_url> --private-key <your_private_key>
-```
-
-### Cast
-
-```shell
-$ cast <subcommand>
-```
-
-### Help
-
-```shell
-$ forge --help
-$ anvil --help
-$ cast --help
-```
+Studied alongside Uniswap's own repos:
+- https://github.com/Uniswap/v3-core
+- https://github.com/Uniswap/v3-periphery

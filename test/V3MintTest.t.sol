@@ -26,25 +26,24 @@ interface INonfungiblePositionManager {
     }
 
     function mint(MintParams calldata params)
-        external payable
-        returns (
-            uint256 tokenId,
-            uint128 liquidity,
-            uint256 amount0,
-            uint256 amount1
-        );
+        external
+        payable
+        returns (uint256 tokenId, uint128 liquidity, uint256 amount0, uint256 amount1);
 }
 
 interface IUniswapV3Pool {
-    function slot0() external view returns (
-        uint160 sqrtPriceX96,
-        int24 tick,
-        uint16 observationIndex,
-        uint16 observationCardinality,
-        uint16 observationCardinalityNext,
-        uint8 feeProtocol,
-        bool unlocked
-    );
+    function slot0()
+        external
+        view
+        returns (
+            uint160 sqrtPriceX96,
+            int24 tick,
+            uint16 observationIndex,
+            uint16 observationCardinality,
+            uint16 observationCardinalityNext,
+            uint8 feeProtocol,
+            bool unlocked
+        );
 }
 
 contract V3MintTest is Test {
@@ -62,7 +61,7 @@ contract V3MintTest is Test {
 
     function test_MintV3Position() public {
         // Read current pool state
-        (uint160 sqrtPriceX96, int24 currentTick, , , , , ) = IUniswapV3Pool(USDC_WETH_POOL_500).slot0();
+        (uint160 sqrtPriceX96, int24 currentTick,,,,,) = IUniswapV3Pool(USDC_WETH_POOL_500).slot0();
         console2.log("Current tick:", currentTick);
 
         // Define a tight range around the current tick
@@ -76,10 +75,10 @@ contract V3MintTest is Test {
 
         // Acquire some tokens to provide
         vm.prank(USDC_WHALE);
-        IERC20(USDC).transfer(address(this), 10_000 * 10**6); // 10,000 USDC
+        IERC20(USDC).transfer(address(this), 10_000 * 10 ** 6); // 10,000 USDC
 
         vm.prank(WETH_WHALE);
-        IERC20(WETH).transfer(address(this), 3 * 10**18); // 3 WETH
+        IERC20(WETH).transfer(address(this), 3 * 10 ** 18); // 3 WETH
 
         // Approve the position manager
         IERC20(USDC).approve(POSITION_MANAGER, type(uint256).max);
@@ -92,8 +91,8 @@ contract V3MintTest is Test {
             fee: 500, // 0.05%
             tickLower: tickLower,
             tickUpper: tickUpper,
-            amount0Desired: 10_000 * 10**6,
-            amount1Desired: 3 * 10**18,
+            amount0Desired: 10_000 * 10 ** 6,
+            amount1Desired: 3 * 10 ** 18,
             amount0Min: 0,
             amount1Min: 0,
             recipient: address(this),
