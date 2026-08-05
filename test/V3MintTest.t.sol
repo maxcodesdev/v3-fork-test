@@ -112,3 +112,4 @@ contract V3MintTest is Test {
         assertGt(tokenId, 0);
         assertGt(liquidity, 0);
     }
+}
